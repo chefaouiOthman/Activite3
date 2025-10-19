@@ -3,12 +3,20 @@ from datetime import datetime as dt
 class Employe:
     #definition des attributs
     def __init__(self,identifiant,nom,prenom,date_naissance,date_embauche,salaire):
-        self.__identifiant = identifiant
-        self.__nom = nom
-        self.__prenom = prenom
-        self.__date_naissance = date_naissance
-        self.__date_embauche = date_embauche
-        self.__salaire = salaire
+        self.__identifiant =None
+        self.__nom =None
+        self.__prenom =None
+        self.__date_naissance =None
+        self.__date_embauche =None
+        self.__salaire =None
+
+        self.set_identifiant(identifiant)
+        self.set_nom(nom)
+        self.set_prenom(prenom)
+        self.set_date_naissance(date_naissance)
+        self.set_date_embauche(date_embauche)
+        self.set_salaire(salaire)
+
     #definition des methodes d'acces
         #definition des getters
     def get_identifiant(self):
@@ -60,6 +68,6 @@ class Employe:
 #test
 
 e1=Employe(1,"rahmoun","jamal","11/02/2001","11/05/2024",11100)
-e2=Employe(2,"mhamka","amine","11-02-2022","11/05/2024",11100)
+e2=Employe(2,"mhamka","amine","11/02/2022","11/05/2024",11100)
 print(e2.get_date_naissance())
 
