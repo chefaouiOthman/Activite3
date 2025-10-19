@@ -36,38 +36,90 @@ class Employe:
         if isinstance(identifiant, int) and identifiant >= 0:
             self.__identifiant = identifiant
         else :
-            print("le valeur saisie doit etre un int")
+            raise ValueError("le valeur saisie doit etre un int")
     def set_nom(self,nom):
         if isinstance(nom, str) :
             self.__nom = nom
         else:
-            print("le valeur saisie doit etre un str")
+            raise ValueError("le valeur saisie doit etre un str")
     def set_prenom(self,prenom):
         if isinstance(prenom, str) :
             self.__prenom = prenom
         else:
-            print("le valeur saisie doit etre un str")
+            raise ValueError("le valeur saisie doit etre un str")
     def set_date_naissance(self,date_naissance):
         try:
             d=dt.strptime(date_naissance,"%d/%m/%Y")
             self.__date_naissance=d
-        except:
+        except ValueError :
             raise ValueError("le valeur saisie doit etre sou format jj/mm/YYYY par exemple 11/02/2001")
     def set_date_embauche(self,date_embauche):
         try:
             d=dt.strptime(date_embauche,"%d/%m/%Y")
             self.__date_embauche=d
-        except:
+        except ValueError:
             raise ValueError("le valeur saisie doit etre sou format jj/mm/YYYY par exemple 21/09/2011")
     def set_salaire(self,salaire):
         if salaire>0 and isinstance(salaire,(int,float)):
             self.__salaire=salaire
         else:
-            print("le salaire doit etre strictement positive")
+            raise ValueError("le salaire doit etre strictement positive")
+    def age(self):
+        if self.__date_naissance.month<dt.now().month:
+            return dt.now().year - self.__date_naissance.year
+        elif self.__date_naissance.month==dt.now().month :
+            if self.__date_naissance.day<=dt.now().day:
+                return dt.now().year - self.__date_naissance.year
+            else:
+                return dt.now().year - self.__date_naissance.year-1
+        else:
+            return dt.now().year - self.__date_naissance.year-1
+    def anciennete(self):
+        if self.__date_embauche.month<dt.now().month:
+            return  dt.now().year-self.__date_embauche.year
+        elif self.__date_embauche.month==dt.now().month :
+            if self.__date_embauche.day<=dt.now().day:
+                return dt.now().year-self.__date_embauche.year
+            else:
+                return dt.now().year-self.__date_embauche.year-1
+        else:
+            return dt.now().year-self.__date_embauche.year-1
 
 #test
 
-e1=Employe(1,"rahmoun","jamal","11/02/2001","11/05/2024",11100)
-e2=Employe(2,"mhamka","amine","11/02/2022","11/05/2024",11100)
-print(e2.get_date_naissance())
+# Création d'objets Employe avec noms et prénoms arabes
+e1 = Employe(1,"sahih","rida" ,"11/02/2001", "11/05/2022", 11100)
+e2 = Employe(2, "Lizoul","Mohamed", "15/08/1990", "01/01/2015", 13500)
+e3 = Employe(3,"Ziraoui","karim" , "30/12/1985", "15/03/2010", 9800)
 
+# Test des getters
+print("Employé 1 :", e1.get_identifiant(), e1.get_nom(), e1.get_prenom())
+print("Employé 2 :", e2.get_identifiant(), e2.get_nom(), e2.get_prenom())
+print("Employé 3 :", e3.get_identifiant(), e3.get_nom(), e3.get_prenom())
+
+# Test des setters avec modification
+e1.set_nom("Ibnorida")
+e1.set_prenom("Mohamed")
+e1.set_salaire(12000)
+e1.set_date_embauche("01/06/2023")
+
+# Vérification après modification
+print("Employé 1 modifié :", e1.get_nom(), e1.get_prenom(), e1.get_salaire(), e1.get_date_embauche())
+
+# Test des méthodes age et anciennete
+print("Âge de e1 :", e1.age(), "ans")
+print("Ancienneté de e1 :", e1.anciennete(), "ans")
+
+print("Âge de e2 :", e2.age(), "ans")
+print("Ancienneté de e2 :", e2.anciennete(), "ans")
+
+print("Âge de e3 :", e3.age(), "ans")
+print("Ancienneté de e3 :", e3.anciennete(), "ans")
+"""
+# Test de date invalide
+e1.set_date_naissance("2001-02-11")
+# Test de salaire invalide
+e2.set_salaire(-5000)
+# Test identifiant invalide
+e3.set_identifiant("abc")
+"""
